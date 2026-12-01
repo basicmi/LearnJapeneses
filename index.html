@@ -4,13 +4,70 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f5f3ee">
-<title>五十音学习室 V18 · Japanese Kana Studio</title>
+<title>五十音学习室 V19.0 · Japanese Kana Studio</title>
 <style>
 :root{--bg:#f5f3ee;--paper:#fffefa;--ink:#242c38;--muted:#7b818b;--line:#e7e3da;--navy:#344d70;--navy-soft:#eaf0f7;--red:#b66c58;--green:#557b68;--gold:#b58b4d;--shadow:0 12px 32px #26374b0b}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #9aafca;outline-offset:2px}
 .app{max-width:1220px;margin:auto;padding:25px 24px 52px}header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}.brand{display:flex;gap:12px;align-items:center}.logo{width:45px;height:45px;border-radius:14px;background:var(--navy);color:white;display:grid;place-items:center;font:28px Georgia,serif}.kicker{font-size:10px;letter-spacing:.18em;color:var(--red);font-weight:800}.brand h1{font-size:23px;margin:2px 0 0}.header-right{font-size:12px;color:var(--muted)}
 .hero{display:grid;grid-template-columns:1.4fr .6fr;gap:14px;margin-bottom:20px}.hero-main{background:var(--navy);color:white;border-radius:19px;padding:23px 27px;position:relative;overflow:hidden}.hero-main:after{content:"あ か さ た な";position:absolute;right:14px;bottom:-18px;font:55px Georgia,serif;color:#ffffff12;white-space:nowrap}.hero-main h2{font-size:21px;margin:0 0 8px;position:relative;z-index:1}.hero-main p{font-size:13px;color:#dbe2eb;line-height:1.75;max-width:650px;margin:0;position:relative;z-index:1}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:15px;display:flex;flex-direction:column;justify-content:center}.stat strong{font-size:25px;color:var(--navy)}.stat span{font-size:11px;color:var(--muted);margin-top:3px}
-.nav{display:flex;gap:5px;flex-wrap:wrap;background:#eae7e0;border-radius:13px;padding:5px;margin-bottom:17px}.nav button{border:0;background:transparent;color:#68717e;padding:9px 14px;border-radius:9px;font-size:12px;font-weight:750}.nav button.active{background:var(--paper);color:var(--navy);box-shadow:0 2px 7px #26374b12}
+.nav{display:flex;flex-direction:column;align-items:stretch;gap:7px;padding:0;margin-bottom:17px;background:transparent}
+.nav button{border:0;background:transparent;color:#68717e;padding:9px 14px;border-radius:9px;font-size:12px;font-weight:750;text-align:left}
+.nav button.active{background:var(--paper);color:var(--navy);box-shadow:0 2px 7px #26374b12}
+.nav-home{align-self:flex-start;background:#eae7e0!important;color:var(--navy)!important;border:1px solid var(--line)!important}
+.nav-home.active{background:var(--paper)!important}
+.nav-group{border:1px solid var(--line);border-radius:12px;background:#eeece6;overflow:hidden}
+.nav-group summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 13px;cursor:pointer;list-style:none;color:#566171;font-size:11px;font-weight:800;letter-spacing:.025em}
+.nav-group summary::-webkit-details-marker{display:none}
+.nav-group summary::after{content:"＋";font-size:14px;color:#7b818b}
+.nav-group[open] summary::after{content:"－"}
+.nav-count{margin-left:auto;color:#9298a0;font-size:10px;font-weight:650}
+.nav-group-items{display:flex;flex-wrap:wrap;gap:4px;padding:0 7px 8px}
+.nav-group-items button{padding:8px 10px;font-size:11px}
+.dashboard-panel{padding:20px}
+.dashboard-hero{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:18px;align-items:center;background:var(--navy);color:#fff;border-radius:16px;padding:23px 25px;overflow:hidden}
+.dashboard-kicker{font-size:10px;letter-spacing:.15em;font-weight:800;color:#d2bba0}
+.dashboard-hero h2{font-size:22px;line-height:1.45;margin:8px 0;color:#fff}
+.dashboard-hero p{font-size:12px;line-height:1.8;color:#e0e6ed;margin:0;max-width:620px}
+.dashboard-hero-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.dashboard-hero-actions .action{font-size:11px}
+.dashboard-hero-actions .action.soft{background:#e8edf3;color:var(--navy)}
+.dashboard-date{border-left:1px solid #ffffff30;padding:8px 0 8px 20px;display:flex;flex-direction:column;gap:7px}
+.dashboard-date span{font-size:10px;color:#d1d9e2}
+.dashboard-date strong{font-size:17px;line-height:1.5;color:#fff}
+.dashboard-date small{font-size:10px;line-height:1.6;color:#c6d0dc}
+.dashboard-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.dashboard-metric{background:#fff;border:1px solid var(--line);border-radius:13px;padding:13px 14px;min-width:0}
+.dashboard-metric strong{display:block;font-size:22px;color:var(--navy);line-height:1.3}
+.dashboard-metric span{display:block;font-size:11px;font-weight:750;margin-top:5px}
+.dashboard-metric small{display:block;font-size:10px;color:var(--muted);margin-top:3px;line-height:1.5}
+.dashboard-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:14px}
+.dashboard-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+.dashboard-card h2{font-size:14px;margin:0;color:var(--navy)}
+.dashboard-card .dashboard-card-sub{font-size:10px;color:var(--muted);margin:5px 0 0;line-height:1.6}
+.dashboard-progress-summary{display:flex;align-items:baseline;gap:8px;margin:15px 0 8px}
+.dashboard-progress-summary strong{font-size:22px;color:var(--navy)}
+.dashboard-progress-summary span{font-size:10px;color:var(--muted)}
+.dashboard-task-list{margin:12px 0}
+.dashboard-task-row{display:grid;grid-template-columns:27px minmax(0,1fr) auto auto;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid #efede7}
+.dashboard-task-row:last-child{border-bottom:0}
+.dashboard-task-no{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:#edf1f5;color:var(--navy);font-size:10px;font-weight:800}
+.dashboard-task-row.done .dashboard-task-no{background:#e8f0e9;color:#557b68}
+.dashboard-task-copy strong{display:block;font-size:11px;color:#35465b}
+.dashboard-task-copy small{display:block;font-size:10px;line-height:1.5;color:var(--muted);margin-top:3px}
+.dashboard-task-status{font-size:9px;color:var(--muted);white-space:nowrap}
+.dashboard-task-row.done .dashboard-task-status{color:var(--green);font-weight:750}
+.dashboard-task-row button{font-size:10px;padding:7px 9px}
+.dashboard-next{display:grid;grid-template-columns:38px minmax(0,1fr);gap:11px;align-items:start;background:#f5f4ef;border-radius:12px;padding:13px;margin:15px 0}
+.dashboard-next-index{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#e6ebf1;color:var(--navy);font-size:12px;font-weight:800}
+.dashboard-next strong{font-size:12px;color:var(--navy)}
+.dashboard-next p{font-size:10px;line-height:1.65;color:var(--muted);margin:5px 0 0}
+.dashboard-divider{height:1px;background:var(--line);margin:17px 0}
+.dashboard-quick-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:10px}
+.dashboard-quick-links button{border:1px solid var(--line);border-radius:9px;background:#fbfaf7;color:#526175;text-align:left;padding:9px 10px;font-size:10px;font-weight:750}
+.dashboard-quick-links button:hover{border-color:#b8c5d1;background:#f4f6f8}
+.dashboard-footnote{font-size:10px;color:var(--muted);line-height:1.6;margin:12px 0 0}
+@media(max-width:820px){.dashboard-grid{grid-template-columns:1fr}.dashboard-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.nav{display:flex;flex-direction:column}.nav-home{width:100%;align-self:stretch}.nav-group-items button{flex:1 1 calc(50% - 4px);padding:9px 8px}.dashboard-panel{padding:12px}.dashboard-hero{grid-template-columns:1fr;padding:18px}.dashboard-hero h2{font-size:19px}.dashboard-date{border-left:0;border-top:1px solid #ffffff30;padding:12px 0 0}.dashboard-date strong{font-size:15px}.dashboard-metric{padding:11px}.dashboard-metric strong{font-size:20px}.dashboard-task-row{grid-template-columns:25px minmax(0,1fr);gap:7px}.dashboard-task-status{grid-column:2}.dashboard-task-row button{grid-column:2;justify-self:start}.dashboard-quick-links{grid-template-columns:1fr 1fr}}
 .panel{background:var(--paper);border:1px solid var(--line);border-radius:19px;padding:21px;box-shadow:var(--shadow)}.hidden{display:none!important}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:17px}.title{font-size:16px;font-weight:800;margin:0}.sub{font-size:11px;color:var(--muted);margin:5px 0 0;line-height:1.55}.seg{display:flex;gap:3px;background:#efede7;padding:4px;border-radius:10px}.seg button{border:0;background:transparent;color:#737a84;padding:7px 11px;border-radius:7px;font-size:11px;font-weight:750}.seg button.active{background:white;color:var(--navy);box-shadow:0 1px 5px #26374b12}.action{border:0;border-radius:10px;background:var(--navy);color:white;padding:10px 14px;font-size:12px;font-weight:750}.action.soft{background:var(--navy-soft);color:var(--navy)}.action.outline{background:transparent;border:1px solid #cbd4df;color:var(--navy)}.action:disabled{opacity:.4;cursor:not-allowed}
 .chart-scroll{overflow-x:auto}.chart{width:100%;min-width:560px;border-spacing:7px;table-layout:fixed}.chart th{font-size:11px;color:#8a9099;font-weight:700;padding:3px}.chart th:first-child{width:53px}.rowhead{text-align:center;color:var(--muted);font-size:11px;font-weight:750}.cell{height:77px;border:1px solid var(--line);border-radius:11px;background:white;text-align:center;vertical-align:middle;padding:5px 2px;transition:.15s}.cell:not(.empty):hover{border-color:#9aabc0;transform:translateY(-2px)}.cell.selected{background:var(--navy-soft);border:1.5px solid #8da2bc}.cell.empty{background:transparent;border:1px dashed #eeeae2}.kana{display:block;font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif;font-size:30px;line-height:1.15}.romaji{display:block;font-size:10px;color:var(--muted);margin-top:4px}.detail{display:flex;align-items:center;gap:14px;background:#f7f6f1;border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin-top:14px}.detail-char{width:54px;text-align:center;font:45px Georgia,serif;color:var(--navy)}.detail-copy{flex:1;min-width:0}.detail-copy strong{font-size:14px}.detail-copy p{font-size:11px;line-height:1.5;color:var(--muted);margin:4px 0 0}.small{font-size:10px;line-height:1.6;color:var(--muted);margin-top:12px}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px}.mini{border:1px solid var(--line);background:white;border-radius:11px;padding:11px 5px;text-align:center}.mini .kana{font-size:27px}.mini:hover{border-color:#9aabc0;background:#fbfcfe}
 .study-grid{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:16px}.side{background:#f7f6f1;border:1px solid var(--line);border-radius:15px;padding:16px}.side h3{font-size:13px;margin:0 0 9px}.side p{font-size:11px;line-height:1.7;color:var(--muted);margin:0}.track{height:7px;background:#e5e2db;border-radius:20px;overflow:hidden;margin:9px 0 5px}.fill{height:100%;width:0;background:var(--green);border-radius:20px;transition:width .2s}.line{display:flex;justify-content:space-between;color:var(--muted);font-size:10px}
@@ -18,7 +75,7 @@
 .quiz-grid{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px}.quiz-main{text-align:center;padding:13px 8px 20px}.quiz-label{font-size:10px;letter-spacing:.15em;color:var(--red);font-weight:800}.question-char{font:95px Georgia,serif;color:var(--navy);margin:14px 0}.answers{max-width:470px;margin:0 auto;display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.answer{border:1px solid var(--line);border-radius:11px;background:white;padding:13px 8px;font-weight:750;color:var(--ink)}.answer:hover{border-color:#9aabc0}.answer.good{background:#eaf2ed;border-color:#8cb29a;color:#315f43}.answer.bad{background:#f8ece8;border-color:#d7a193;color:#984d3e}.feedback{height:25px;font-size:12px;font-weight:750;margin:10px 0}.quiz-char-answer{font:30px Georgia,serif}
 .hand-grid{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:16px}.canvas-wrap{position:relative;max-width:640px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden;touch-action:none}.canvas-wrap canvas{display:block;width:100%;height:auto;aspect-ratio:1.55;touch-action:none;cursor:crosshair}.canvas-tools{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:13px}.practice-letter{font:76px Georgia,serif;color:var(--navy);text-align:center;margin:6px 0}.stroke-count{font-size:12px;color:var(--navy);font-weight:800}.review-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:9px}.review-item{background:white;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}.review-item .kana{font-size:29px}.review-item button{margin-top:8px;font-size:10px;padding:6px 9px}.empty-state{text-align:center;padding:34px 15px;color:var(--muted);font-size:13px;line-height:1.8}
 @media(max-width:850px){.study-grid,.quiz-grid,.hand-grid{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.header-right{display:none}}
-@media(max-width:560px){.app{padding:16px 12px 38px}.brand h1{font-size:20px}.panel{padding:14px}.hero-main{padding:19px}.hero-main h2{font-size:18px}.nav{display:grid;grid-template-columns:repeat(3,1fr)}.nav button{padding:9px 4px}.cell{height:68px}.cell .kana{font-size:26px}.detail{gap:8px;padding:10px}.detail-char{width:43px;font-size:38px}.detail .action{padding:8px 9px}.question-char{font-size:82px}.flash-card .kana{font-size:85px}}
+@media(max-width:560px){.app{padding:16px 12px 38px}.brand h1{font-size:20px}.panel{padding:14px}.hero-main{padding:19px}.hero-main h2{font-size:18px}.nav{display:flex;flex-direction:column}.nav button{padding:9px 4px}.cell{height:68px}.cell .kana{font-size:26px}.detail{gap:8px;padding:10px}.detail-char{width:43px;font-size:38px}.detail .action{padding:8px 9px}.question-char{font-size:82px}.flash-card .kana{font-size:85px}}
 
 .stroke-layout{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:17px;align-items:start}
 .stroke-stage{background:#f8f7f3;border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;align-items:center}
@@ -430,13 +487,74 @@
 </head>
 <body>
 <div class="app">
-<header><div class="brand"><div class="logo">あ</div><div><div class="kicker">JAPANESE · KANA STUDIO</div><h1>五十音学习室</h1></div></div><div class="header-right">看 · 听 · 读 · 写 · 复习</div></header>
-<section class="hero"><div class="hero-main"><h2>把假名，从“眼熟”练到“会用”。</h2><p>从理解日语到主动使用日语：自己输入句子、组装语序、完成角色对话，并沿着 JLPT N5 入门路径循序渐进。学习记录保存在本机浏览器中。</p></div><div class="stats"><div class="stat"><strong id="masteredStat">0 / 46</strong><span>已掌握基础假名</span></div><div class="stat"><strong id="dueStat">46</strong><span>待复习卡片</span></div></div></section>
-<nav class="nav" id="nav">
-<button class="active" data-page="chart">五十音图</button><button data-page="curriculum">课程知识图谱</button><button data-page="course">今日课程</button><button data-page="review-hub">复习中心</button><button data-page="plan">每日计划</button><button data-page="path">学习路径</button><button data-page="flash">闪卡记忆</button><button data-page="quiz">读音测验</button><button data-page="listen">听音辨字</button><button data-page="strokes">笔顺动画</button><button data-page="write">手写练习</button><button data-page="confusion">易混淆训练</button><button data-page="words">单词拼读</button><button data-page="sentences">句子阅读</button><button data-page="dictation">听写训练</button><button data-page="grammar">语法课程</button><button data-page="dialogues">情景对话</button><button data-page="reading">阅读理解</button><button data-page="conjugation">动词活用</button><button data-page="sentence-lab">句子生成与纠错</button><button data-page="v14-lab">自适应训练</button><button data-page="v15-lab">发音评测与专项训练</button><button data-page="output">主动写作</button><button data-page="builder">句子组装</button><button data-page="roleplay">互动对话</button><button data-page="n5">JLPT N5</button><button data-page="listening">听力理解</button><button data-page="mock">N5 模拟测试</button><button data-page="diagnosis">学习诊断</button><button data-page="review">今日复习</button><button data-page="vocab-review">词汇复习</button>
+<header><div class="brand"><div class="logo">あ</div><div><div class="kicker">JAPANESE · KANA STUDIO</div><h1>五十音学习室</h1></div></div><div class="header-right">个人日语学习系统 · V19.0</div></header>
+<nav class="nav" id="nav" aria-label="学习模块导航">
+<button class="nav-home active" data-page="home">⌂　学习首页</button>
+<details class="nav-group"><summary><span>01 · 基础学习</span><span class="nav-count">7 项</span></summary><div class="nav-group-items">
+<button data-page="chart">五十音图</button><button data-page="flash">闪卡记忆</button><button data-page="quiz">读音测验</button><button data-page="listen">听音辨字</button><button data-page="strokes">笔顺动画</button><button data-page="write">手写练习</button><button data-page="confusion">易混淆训练</button>
+</div></details>
+<details class="nav-group"><summary><span>02 · 词汇与语法</span><span class="nav-count">6 项</span></summary><div class="nav-group-items">
+<button data-page="words">单词拼读</button><button data-page="vocab-review">词汇复习</button><button data-page="grammar">语法课程</button><button data-page="conjugation">动词活用</button><button data-page="curriculum">课程知识图谱</button><button data-page="sentence-lab">句子生成与纠错</button>
+</div></details>
+<details class="nav-group"><summary><span>03 · 听力与发音</span><span class="nav-count">3 项</span></summary><div class="nav-group-items">
+<button data-page="dictation">听写训练</button><button data-page="listening">听力理解</button><button data-page="v15-lab">发音评测与专项训练</button>
+</div></details>
+<details class="nav-group"><summary><span>04 · 阅读与表达</span><span class="nav-count">6 项</span></summary><div class="nav-group-items">
+<button data-page="sentences">句子阅读</button><button data-page="reading">阅读理解</button><button data-page="dialogues">情景对话</button><button data-page="output">主动写作</button><button data-page="builder">句子组装</button><button data-page="roleplay">互动对话</button>
+</div></details>
+<details class="nav-group"><summary><span>05 · JLPT N5</span><span class="nav-count">2 项</span></summary><div class="nav-group-items">
+<button data-page="n5">N5 学习路径</button><button data-page="mock">N5 模拟测试</button>
+</div></details>
+<details class="nav-group"><summary><span>06 · 复习与学习路径</span><span class="nav-count">7 项</span></summary><div class="nav-group-items">
+<button data-page="course">今日课程</button><button data-page="review-hub">复习中心</button><button data-page="plan">每日计划</button><button data-page="path">学习路径</button><button data-page="diagnosis">学习诊断</button><button data-page="review">今日复习</button><button data-page="v14-lab">自适应训练</button>
+</div></details>
 </nav>
+<section class="panel dashboard-panel" id="page-home">
+<div class="dashboard-hero">
+  <div class="dashboard-hero-copy">
+    <div class="dashboard-kicker">JAPANESE · PERSONAL LEARNING</div>
+    <h2>把日语学习，变成每天都能继续的过程。</h2>
+    <p id="dashboardGreeting">从今天的一小步开始。先巩固旧知识，再学习新内容，最后用阅读和听力把知识连起来。</p>
+    <div class="dashboard-hero-actions">
+      <button class="action" id="dashboardContinue">继续今日课程</button>
+      <button class="action soft" id="dashboardResume">从五十音图开始</button>
+    </div>
+  </div>
+  <div class="dashboard-date">
+    <span>今天的日期</span>
+    <strong id="dashboardDate">—</strong>
+    <small>少量、持续、主动回忆。让每次练习都为下一次学习铺路。</small>
+  </div>
+</div>
+<div class="dashboard-metrics" id="dashboardMetrics"></div>
+<div class="dashboard-grid">
+  <section class="dashboard-card">
+    <div class="toolbar"><div><h2>今日课程</h2><p class="dashboard-card-sub">按五个步骤推进；完成练习后，可在今日课程中标记完成。</p></div><button class="action soft" id="dashboardOpenCourse">查看课程</button></div>
+    <div class="dashboard-progress-summary"><strong id="dashboardCourseDone">0 / 5</strong><span>学习步骤已完成</span></div>
+    <div class="track"><div class="fill" id="dashboardCourseFill" style="width:0%"></div></div>
+    <div class="dashboard-task-list" id="dashboardTaskList"></div>
+  </section>
+  <section class="dashboard-card">
+    <h2>下一步建议</h2>
+    <p class="dashboard-card-sub">根据今日课程的完成情况，优先安排尚未完成的学习环节。</p>
+    <div class="dashboard-next">
+      <div class="dashboard-next-index" id="dashboardNextIndex">01</div>
+      <div><strong id="dashboardNextTitle">复习到期假名</strong><p id="dashboardNextDesc">先巩固已经学过的内容。</p></div>
+    </div>
+    <button class="action" id="dashboardNextAction">开始下一步</button>
+    <div class="dashboard-divider"></div>
+    <h2>快速进入</h2>
+    <div class="dashboard-quick-links" id="dashboardQuickLinks">
+      <button data-page="chart">五十音图</button><button data-page="vocab-review">词汇复习</button>
+      <button data-page="listening">听力理解</button><button data-page="reading">阅读理解</button>
+      <button data-page="v15-lab">发音实验室</button><button data-page="diagnosis">学习诊断</button>
+    </div>
+    <p class="dashboard-footnote">学习记录目前保存在当前浏览器中。更换浏览器或设备前，请留意后续版本的数据备份功能。</p>
+  </section>
+</div>
+</section>
 
-<section class="panel" id="page-chart">
+<section class="panel hidden" id="page-chart">
 <div class="toolbar"><div><h2 class="title">五十音图</h2><p class="sub">点击假名查看读音说明、播放声音，并标记掌握状态。</p></div><div class="seg" id="scriptToggle"><button class="active" data-script="hira">平假名</button><button data-script="kata">片假名</button></div></div>
 <div class="toolbar"><div class="seg" id="typeToggle"><button class="active" data-type="basic">基础音</button><button data-type="voiced">浊音 / 半浊音</button><button data-type="yoon">拗音</button></div></div>
 <div id="chartBasic"><div class="chart-scroll"><table class="chart" id="chartTable"></table></div><div class="detail"><div class="detail-char" id="detailChar">あ</div><div class="detail-copy"><strong id="detailName">あ · a</strong><p id="detailDesc">发音接近中文“啊”，短促、清晰。</p></div><button class="action soft" id="detailSpeak">▶ 发音</button><button class="action outline" id="markMaster">标记掌握</button></div></div>
@@ -1165,8 +1283,8 @@ const voiced=[["が","ガ","ga"],["ぎ","ギ","gi"],["ぐ","グ","gu"],["げ","�
 const yoon=[];[["き","キ","k"],["し","シ","sh"],["ち","チ","ch"],["に","ニ","n"],["ひ","ヒ","h"],["み","ミ","m"],["り","リ","r"],["ぎ","ギ","g"],["じ","ジ","j"],["び","ビ","b"],["ぴ","ピ","p"]].forEach(([h,k,p])=>[["ゃ","ャ","a"],["ゅ","ュ","u"],["ょ","ョ","o"]].forEach(([a,b,v])=>yoon.push([h+a,k+b,p+v])));
 const desc={a:"接近中文“啊”，短促清晰。",i:"接近中文“衣”，嘴角稍微展开。",u:"接近轻声的“乌”，嘴唇不要过度突出。",e:"接近中文“诶”，口型自然。",o:"接近中文“哦”，短促清晰。",shi:"读作 shi，不读 si。",chi:"读作 chi，不读 ti。",tsu:"读作 tsu，开头带轻微的 t 音。",fu:"读作 fu，双唇轻触后送气。",n:"单独的鼻音，类似中文“嗯”，会随上下文变化。"};
 const $=id=>document.getElementById(id), hira=x=>x[0], kata=x=>x[1], storeKey="kanaStudioV2";
-let data={cards:{},quiz:{right:0,total:0},confusion:{},wordSeen:[],dictation:{right:0,total:0,errors:{}},sentenceSeen:[],daily:{}};try{data={...data,...JSON.parse(localStorage.getItem(storeKey)||"{}")};}catch(e){} data.confusion=data.confusion||{};data.wordSeen=data.wordSeen||[];data.dictation=data.dictation||{right:0,total:0,errors:{}};data.dictation.errors=data.dictation.errors||{};data.sentenceSeen=data.sentenceSeen||[];data.daily=data.daily||{};data.daily.dictation=data.daily.dictation||0;data.daily.kana=data.daily.kana||0;data.daily.words=data.daily.words||[];data.daily.sentences=data.daily.sentences||[];data.grammar=data.grammar||{};data.dialogueDone=data.dialogueDone||[];data.readingDone=data.readingDone||[];data.readingScores=data.readingScores||{right:0,total:0};data.grammarStats=data.grammarStats||{right:0,total:0};data.dialogueStats=data.dialogueStats||{right:0,total:0};data.outputStats=data.outputStats||{right:0,total:0};data.outputErrors=data.outputErrors||{};data.builderStats=data.builderStats||{right:0,total:0};data.builderDone=data.builderDone||[];data.roleplayStats=data.roleplayStats||{right:0,total:0};data.roleplayDone=data.roleplayDone||[];data.n5Done=data.n5Done||{};data.wordCards=data.wordCards||{};data.wordReviewDone=data.wordReviewDone||0;data.courseDaily=data.courseDaily||{date:"",done:{}};data.listeningStats=data.listeningStats||{right:0,total:0};data.listeningDone=data.listeningDone||[];data.mockHistory=data.mockHistory||[];
-function save(){localStorage.setItem(storeKey,JSON.stringify(data));updateStats()}
+let data={cards:{},quiz:{right:0,total:0},confusion:{},wordSeen:[],dictation:{right:0,total:0,errors:{}},sentenceSeen:[],daily:{}};try{data={...data,...JSON.parse(localStorage.getItem(storeKey)||"{}")};}catch(e){} data.confusion=data.confusion||{};data.wordSeen=data.wordSeen||[];data.dictation=data.dictation||{right:0,total:0,errors:{}};data.dictation.errors=data.dictation.errors||{};data.sentenceSeen=data.sentenceSeen||[];data.daily=data.daily||{};data.daily.dictation=data.daily.dictation||0;data.daily.kana=data.daily.kana||0;data.daily.words=data.daily.words||[];data.daily.sentences=data.daily.sentences||[];data.grammar=data.grammar||{};data.dialogueDone=data.dialogueDone||[];data.readingDone=data.readingDone||[];data.readingScores=data.readingScores||{right:0,total:0};data.grammarStats=data.grammarStats||{right:0,total:0};data.dialogueStats=data.dialogueStats||{right:0,total:0};data.outputStats=data.outputStats||{right:0,total:0};data.outputErrors=data.outputErrors||{};data.builderStats=data.builderStats||{right:0,total:0};data.builderDone=data.builderDone||[];data.roleplayStats=data.roleplayStats||{right:0,total:0};data.roleplayDone=data.roleplayDone||[];data.n5Done=data.n5Done||{};data.wordCards=data.wordCards||{};data.wordReviewDone=data.wordReviewDone||0;data.courseDaily=data.courseDaily||{date:"",done:{}};data.listeningStats=data.listeningStats||{right:0,total:0};data.listeningDone=data.listeningDone||[];data.mockHistory=data.mockHistory||[];data.lastPage=data.lastPage||"";
+function save(){localStorage.setItem(storeKey,JSON.stringify(data));updateStats();const home=document.getElementById("page-home");if(home&&!home.classList.contains("hidden"))renderDashboard()}
 function localDayKey(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function ensureDaily(){const today=localDayKey();if(data.daily.date!==today)data.daily={date:today,kana:0,dictation:0,words:[],sentences:[]};data.daily.kana=data.daily.kana||0;data.daily.dictation=data.daily.dictation||0;data.daily.words=data.daily.words||[];data.daily.sentences=data.daily.sentences||[]}
 function recordDaily(kind,value){ensureDaily();if(kind==="kana"||kind==="dictation")data.daily[kind]++;else if(kind==="words"||kind==="sentences"){if(!data.daily[kind].includes(value))data.daily[kind].push(value)}save();if(typeof renderPlan==="function"&&document.getElementById("page-plan")&&!document.getElementById("page-plan").classList.contains("hidden"))renderPlan()} 
@@ -1177,7 +1295,7 @@ function updateStats(){const mastered=basic.filter(x=>cardData(x).level>=2).leng
 let chartScript="hira",chartType="basic",selected=basic[0],flashScript="hira",flashItem=basic[0],flashShown=false,quizItem=null,quizLocked=false,listenScript="hira",listenItem=null,listenLocked=false,writeScript="hira",writeIndex=0,guideOn=true;
 function glyph(item,s){return s==="hira"?item[0]:item[1]}
 function speak(item,s="hira"){if(!window.speechSynthesis){alert("当前浏览器不支持语音合成。");return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(glyph(item,s));u.lang="ja-JP";u.rate=.78;speechSynthesis.speak(u)}
-function switchPage(page){document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));document.querySelectorAll('[id^="page-"]').forEach(p=>p.classList.toggle("hidden",p.id!=="page-"+page));if(page==="review")renderReview();if(page==="write")renderWrite();if(page==="strokes")renderStrokeScene();if(page==="confusion"&&!activeConfusion)startConfusionPair();if(page==="words")renderWord();if(page==="plan")renderPlan();if(page==="path")renderPath();if(page==="sentences")renderSentence();if(page==="dictation"&&!dictationCurrent)loadDictation();if(page==="grammar")renderGrammar();if(page==="dialogues")renderDialogues();if(page==="reading")renderReading();if(page==="diagnosis")renderDiagnosis();if(page==="output")renderOutput();if(page==="builder")builderResetState();if(page==="roleplay")renderRoleplay();if(page==="n5")renderN5();if(page==="vocab-review")renderVocabDue();if(page==="course")renderCourse();if(page==="review-hub")renderReviewHub();if(page==="listening")renderListening();if(page==="mock"){ $("mockStart").classList.remove("hidden");$("mockRun").classList.add("hidden");$("mockResult").classList.add("hidden")};if(page==="curriculum")v11RenderCurriculum();if(page==="conjugation"){v12RenderVerb();v12RenderQuiz()};if(page==="sentence-lab")v13RenderSentence();if(page==="v14-lab")v14Init();if(page==="v15-lab"){v15Init();v16Init();v17Init();v18Init()}}
+function switchPage(page){document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));const activeButton=Array.from(document.querySelectorAll(".nav button")).find(b=>b.dataset.page===page);if(activeButton){const group=activeButton.closest("details.nav-group");if(group)group.open=true}document.querySelectorAll('[id^="page-"]').forEach(p=>p.classList.toggle("hidden",p.id!=="page-"+page));if(page!=="home"&&data.lastPage!==page){data.lastPage=page;save()}if(page==="home")renderDashboard();if(page==="review")renderReview();if(page==="write")renderWrite();if(page==="strokes")renderStrokeScene();if(page==="confusion"&&!activeConfusion)startConfusionPair();if(page==="words")renderWord();if(page==="plan")renderPlan();if(page==="path")renderPath();if(page==="sentences")renderSentence();if(page==="dictation"&&!dictationCurrent)loadDictation();if(page==="grammar")renderGrammar();if(page==="dialogues")renderDialogues();if(page==="reading")renderReading();if(page==="diagnosis")renderDiagnosis();if(page==="output")renderOutput();if(page==="builder")builderResetState();if(page==="roleplay")renderRoleplay();if(page==="n5")renderN5();if(page==="vocab-review")renderVocabDue();if(page==="course")renderCourse();if(page==="review-hub")renderReviewHub();if(page==="listening")renderListening();if(page==="mock"){ $("mockStart").classList.remove("hidden");$("mockRun").classList.add("hidden");$("mockResult").classList.add("hidden")};if(page==="curriculum")v11RenderCurriculum();if(page==="conjugation"){v12RenderVerb();v12RenderQuiz()};if(page==="sentence-lab")v13RenderSentence();if(page==="v14-lab")v14Init();if(page==="v15-lab"){v15Init();v16Init();v17Init();v18Init()}}
 $("nav").addEventListener("click",e=>{const b=e.target.closest("button[data-page]");if(b)switchPage(b.dataset.page)});
 function renderChart(){const table=$("chartTable");table.innerHTML="";const head=document.createElement("tr");head.innerHTML="<th></th>"+["a","i","u","e","o"].map((v,i)=>`<th>${chartScript==="hira"?["あ","い","う","え","お"][i]:["ア","イ","ウ","エ","オ"][i]}</th>`).join("");const thead=document.createElement("thead");thead.append(head);table.append(thead);const body=document.createElement("tbody");
 rows.forEach(([label,items])=>{const tr=document.createElement("tr");tr.innerHTML=`<th class="rowhead">${label}</th>`;items.forEach(item=>{const td=document.createElement("td");if(!item){td.className="cell empty";tr.append(td);return}td.className="cell"+(selected===item?" selected":"");td.innerHTML=`<span class="kana">${glyph(item,chartScript)}</span><span class="romaji">${item[2]}</span>`;td.addEventListener("click",()=>{selected=item;renderChart();renderDetail()});tr.append(td)});body.append(tr)});
@@ -2389,24 +2507,89 @@ function ensureCourseDay(){
  if(data.courseDaily.date!==today)data.courseDaily={date:today,done:{}};
  data.courseDaily.done=data.courseDaily.done||{};
 }
-function renderCourse(){
- ensureCourseDay();
+function getCourseTasks(){
  const grammarDone=Object.keys(data.grammar).filter(k=>data.grammar[k]).length;
- const nextGrammar=Math.max(0,grammarLessons.findIndex((g,i)=>!data.grammar[i]));
- const grammarIndexToday=grammarDone>=grammarLessons.length?0:nextGrammar;
- const tasks=[
+ const nextGrammar=grammarLessons.findIndex((g,i)=>!data.grammar[i]);
+ const grammarIndexToday=nextGrammar<0?0:nextGrammar;
+ return [
   {id:"kana",title:"复习到期假名",desc:dueKanaCount()+" 张假名卡片到期。复习读音、字形和笔顺。",page:"flash",label:"开始假名复习",time:"3–5 分钟"},
   {id:"vocab",title:"学习／复习高频词汇",desc:getDueWords().length+" 个新词或到期词汇。先回忆词义，再显示答案。",page:"vocab-review",label:"开始词汇复习",time:"4–6 分钟"},
-  {id:"grammar",title:"学习一个语法点",desc:grammarDone>=grammarLessons.length?"基础语法已全部完成，今天可以抽一课复习。":"下一课："+grammarLessons[grammarIndexToday].title,page:"grammar",label:"进入语法课程",time:"4–6 分钟"},
+  {id:"grammar",title:"学习一个语法点",desc:grammarDone>=grammarLessons.length?"基础语法已全部完成，今天可以抽一课复习。":"下一课："+grammarLessons[grammarIndexToday].title,page:"grammar",label:"进入语法课程",time:"4–6 分钟",grammarIndex:grammarIndexToday},
   {id:"listening",title:"完成听力理解",desc:"听 2–3 个日常词句，练习从声音识别意思。",page:"listening",label:"开始听力练习",time:"3–5 分钟"},
   {id:"reading",title:"阅读一篇短文",desc:"读一篇分级短文，找出人物、时间、地点和动作。",page:"reading",label:"开始阅读",time:"3–5 分钟"}
  ];
+}
+function renderDashboard(){
+ ensureCourseDay();
+ const tasks=getCourseTasks();
+ const done=tasks.filter(t=>data.courseDaily.done[t.id]).length;
+ const pct=Math.round(done/tasks.length*100);
+ const mastered=basic.filter(x=>cardData(x).level>=2).length;
+ const dueKana=dueKanaCount(),dueWords=getDueWords().length;
+ const grammarDone=Object.keys(data.grammar).filter(k=>data.grammar[k]).length;
+ const now=new Date(),hour=now.getHours();
+ const greeting=hour<11?"早上好":hour<18?"下午好":"晚上好";
+ $("dashboardDate").textContent=new Intl.DateTimeFormat("zh-CN",{year:"numeric",month:"long",day:"numeric",weekday:"long"}).format(now);
+ $("dashboardGreeting").textContent=greeting+"。先复习旧知识，再推进一个新知识点，最后用听力或阅读巩固。";
+ $("dashboardCourseDone").textContent=done+" / "+tasks.length;
+ $("dashboardCourseFill").style.width=pct+"%";
+ const metrics=[
+  ["已掌握假名",mastered+"/46","已达到稳定认读阶段"],
+  ["待学／到期假名",String(dueKana),"新卡片与到期复习"],
+  ["待复习词汇",String(dueWords),"新词与到期词汇"],
+  ["已完成语法",grammarDone+"/"+grammarLessons.length,"核心语法课程"]
+ ];
+ const metricHost=$("dashboardMetrics");metricHost.innerHTML="";
+ metrics.forEach(([label,value,note])=>{
+  const card=document.createElement("div");card.className="dashboard-metric";
+  const strong=document.createElement("strong");strong.textContent=value;
+  const title=document.createElement("span");title.textContent=label;
+  const small=document.createElement("small");small.textContent=note;
+  card.append(strong,title,small);metricHost.append(card);
+ });
+ const taskHost=$("dashboardTaskList");taskHost.innerHTML="";
+ tasks.forEach((task,i)=>{
+  const isDone=!!data.courseDaily.done[task.id];
+  const row=document.createElement("div");row.className="dashboard-task-row"+(isDone?" done":"");
+  const no=document.createElement("span");no.className="dashboard-task-no";no.textContent=isDone?"✓":String(i+1).padStart(2,"0");
+  const copy=document.createElement("div");copy.className="dashboard-task-copy";
+  const title=document.createElement("strong");title.textContent=task.title;
+  const detail=document.createElement("small");detail.textContent=task.time+" · "+task.desc;
+  copy.append(title,detail);
+  const status=document.createElement("span");status.className="dashboard-task-status";status.textContent=isDone?"已完成":"待开始";
+  const action=document.createElement("button");action.className="action soft";action.textContent=isDone?"复习":"开始";
+  action.onclick=()=>{if(task.id==="grammar")grammarIndex=task.grammarIndex;switchPage(task.page)};
+  row.append(no,copy,status,action);taskHost.append(row);
+ });
+ const next=tasks.find(t=>!data.courseDaily.done[t.id]);
+ if(next){
+  $("dashboardNextIndex").textContent=String(tasks.indexOf(next)+1).padStart(2,"0");
+  $("dashboardNextTitle").textContent=next.title;
+  $("dashboardNextDesc").textContent=next.desc+" 建议用时 "+next.time+"。";
+  $("dashboardNextAction").textContent=next.label;
+  $("dashboardNextAction").onclick=()=>{if(next.id==="grammar")grammarIndex=next.grammarIndex;switchPage(next.page)};
+ }else{
+  $("dashboardNextIndex").textContent="✓";
+  $("dashboardNextTitle").textContent="今天的课程已经完成";
+  $("dashboardNextDesc").textContent="可以回顾错题，或选择一篇短文进行自由阅读。";
+  $("dashboardNextAction").textContent="进入复习中心";
+  $("dashboardNextAction").onclick=()=>switchPage("review-hub");
+ }
+ const lastPage=data.lastPage||"";
+ const lastButton=Array.from(document.querySelectorAll(".nav button")).find(b=>b.dataset.page===lastPage);
+ $("dashboardResume").textContent=lastButton?"继续上次学习："+lastButton.textContent.trim():"从五十音图开始";
+ $("dashboardResume").onclick=()=>switchPage(lastButton?lastPage:"chart");
+}
+function renderCourse(){
+ ensureCourseDay();
+ const tasks=getCourseTasks();
+ const grammarDone=Object.keys(data.grammar).filter(k=>data.grammar[k]).length;
  const done=tasks.filter(t=>data.courseDaily.done[t.id]).length,pct=Math.round(done/tasks.length*100);
  $("courseDate").textContent=data.courseDaily.date;
  $("courseGreeting").textContent=done===tasks.length?"今天的课程已经完成！":done===0?"从复习旧知识开始今天的日语学习。":"很好，今天已经完成 "+done+" 个步骤。继续保持。";
  $("courseAdvice").textContent=done===tasks.length?"建议明天继续复习到期内容，不必为了增加时长而重复刷题。":"完成每个步骤后回到这里勾选。没有到期项目时，也可以把复习时间用于巩固薄弱项。";
- $("courseDone").textContent=done+"/"+tasks.length;$("coursePercent").textContent=pct+"%";$("courseFill").style.width=pct+"%";
- $("courseKanaDue").textContent=dueKanaCount();$("courseWordDue").textContent=getDueWords().length;
+ $("courseDone").textContent=done+"/"+tasks.length; $("coursePercent").textContent=pct+"%"; $("courseFill").style.width=pct+"%";
+ $("courseKanaDue").textContent=dueKanaCount(); $("courseWordDue").textContent=getDueWords().length;
  $("courseGrammarLeft").textContent=Math.max(0,grammarLessons.length-grammarDone);
  const host=$("courseSteps");host.innerHTML="";
  tasks.forEach((task,i)=>{
@@ -2415,13 +2598,16 @@ function renderCourse(){
   const copy=document.createElement("div");const h=document.createElement("h4");h.textContent=task.title;
   const p=document.createElement("p");p.textContent=task.desc+" · "+task.time;copy.append(h,p);
   const actions=document.createElement("div");actions.className="course-step-actions";
-  const go=document.createElement("button");go.className="action soft";go.textContent=task.label;go.onclick=()=>{if(task.id==="grammar")grammarIndex=grammarIndexToday;switchPage(task.page)};
+  const go=document.createElement("button");go.className="action soft";go.textContent=task.label;go.onclick=()=>{if(task.id==="grammar")grammarIndex=task.grammarIndex;switchPage(task.page)};
   const mark=document.createElement("button");mark.className="action outline";mark.textContent=data.courseDaily.done[task.id]?"取消完成":"标记完成";
   mark.onclick=()=>{data.courseDaily.done[task.id]=!data.courseDaily.done[task.id];save();renderCourse()};
   actions.append(go,mark);row.append(no,copy,actions);host.append(row);
  });
 }
 $("courseReset").onclick=()=>{data.courseDaily={date:localDayKey(),done:{}};save();renderCourse()};
+$("dashboardContinue").onclick=()=>switchPage("course");
+$("dashboardOpenCourse").onclick=()=>switchPage("course");
+$("dashboardQuickLinks").addEventListener("click",e=>{const b=e.target.closest("button[data-page]");if(b)switchPage(b.dataset.page)});
 
 // Short listening drills use the browser's Japanese speech synthesis.
 const listeningItems=[
@@ -3907,5 +4093,6 @@ $("writeAgain").onclick=()=>canvasApi.clear();
 $("writeMark").onclick=()=>{setCard(basic[writeIndex],true);writeIndex=(writeIndex+1)%46;renderWrite()};
 canvasApi=initCanvas();
 renderChart();newFlash();question("quiz");question("listen");renderWrite();updateStats();startConfusionPair();renderWord();renderPlan();renderPath();renderSentence();loadDictation();updateDictationStats();renderGrammar();renderDialogues();renderReading();renderOutput();builderResetState();renderRoleplay();renderN5();renderVocabDue();renderCourse();renderReviewHub();renderListening();v11RenderCurriculum();renderDiagnosis();
+switchPage("home");
 </script>
 </body></html>
