@@ -19,9 +19,13 @@ const server = http.createServer((req, res) => {
       const context = await browser.newContext({viewport});
       const page = await context.newPage();
       const errors = [];
-      page.on("pageerror", err => errors.push(err.message));
-      await page.goto("http://127.0.0.1:"+server.address().port+"/LearnJapeneses/");
-      await page.locator("#dashboardMetrics .dashboard-metric").last().waitFor({state:"visible"});
+      page.on("pageerror", err => { errors.push(err.stack || err.message); console.error("Browser runtime error:", err.stack || err.message); });
+      // The core flow must work without external stroke or audio services.
+      await page.route(/^https?:\/\//, route => new URL(route.request().url()).hostname === "127.0.0.1" ? route.continue() : route.abort());
+      const response = await page.goto("http://127.0.0.1:"+server.address().port+"/LearnJapeneses/", {waitUntil:"domcontentloaded"});
+      assert.equal(response.status(), 200);
+      assert.deepEqual(errors, [], "Application startup must not throw");
+      await page.locator("#dashboardMetrics .dashboard-metric").last().waitFor({state:"visible", timeout:5000});
       assert.equal(await page.locator("#dashboardMetrics .dashboard-metric").count(), 4);
       // First visit from the default home page, without clicking another mode.
       await page.locator('#nav details').first().locator("summary").click();
