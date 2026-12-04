@@ -2471,9 +2471,7 @@ v10Vocabulary.forEach(([kana,romaji,meaning,tip])=>{
  v11Vocabulary.forEach(([kana,romaji,meaning,tip,category])=>{
  if(!beginnerWords.some(w=>w.kana===kana))beginnerWords.push({kana,romaji,meaning,tip,category});
 });
-v12Vocabulary.forEach(([kana,romaji,meaning,category])=>{
- if(!beginnerWords.some(w=>w.kana===kana))beginnerWords.push({kana,romaji,meaning,tip:"重点练习词汇；注意假名组合与长音。",category});
-});
+
 
 // Unified review hub.
 function renderReviewHub(){
@@ -2880,6 +2878,10 @@ const v12Vocabulary=[
 ["だいすき", "daisuki", "非常喜欢", "描述", "日常词汇"],
 ["だいじょうぶ", "daijoubu", "没关系；不要紧", "交流", "日常词汇"]
 ];
+
+v12Vocabulary.forEach(([kana,romaji,meaning,category])=>{
+ if(!beginnerWords.some(w=>w.kana===kana))beginnerWords.push({kana,romaji,meaning,tip:"重点练习词汇；注意假名组合与长音。",category});
+});
 
 // Clean two legacy duplicate kana entries without losing V10 word-study history.
 // Existing indices in wordSeen and daily.words are remapped to the first matching kana.
