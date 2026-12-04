@@ -29,5 +29,7 @@ const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
   .filter((script) => script.trim());
 assert.ok(scripts.length > 0, "At least one inline application script must exist");
 for (const script of scripts) new Function(script);
+const literalLookups = [...new Set(scripts.flatMap(script => [...script.matchAll(/\$\("([^"]+)"\)/g)].map(m => m[1])))];
+assert.deepEqual(literalLookups.filter(id => !ids.includes(id)), [], "All literal DOM lookups must reference an existing HTML ID");
 
 console.log("Smoke checks passed: " + pages.length + " pages, " + targets.length + " navigation entries, " + ids.length + " unique IDs, JavaScript syntax valid.");
